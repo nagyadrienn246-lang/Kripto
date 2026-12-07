@@ -2,6 +2,7 @@ package org.example.controller;
 
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import org.example.dto.ConfigureRequest;
 import org.example.dto.MessageIn;
 import org.example.dto.StartRequest;
@@ -16,7 +17,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.Map;
 
 @RestController
-@AllArgsConstructor
+@RequiredArgsConstructor
 public class ClientController {
     private final ClientService clientService;
     private final AlgorithmService algorithmService;
@@ -34,7 +35,7 @@ public class ClientController {
     }
 
     @PostMapping("/control/configure")
-    public ResponseEntity configure(@RequestHeader String authHeader, @Valid @RequestBody ConfigureRequest configureRequest) throws Exception {
+    public ResponseEntity configure(@RequestHeader(value = "X-Control-Token", required = false) String authHeader, @Valid @RequestBody ConfigureRequest configureRequest) throws Exception {
         String token = authHeader.startsWith("Bearer ") ? authHeader.substring(7) : authHeader;
         if (!controlToken.equals(token.trim())){
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "Unauthorized"));
@@ -51,7 +52,7 @@ public class ClientController {
     }
 
     @PostMapping("/control/start")
-    public ResponseEntity start(@RequestHeader String authHeader,@Valid @RequestBody StartRequest startRequest) throws Exception {
+    public ResponseEntity start(@RequestHeader(value = "X-Control-Token", required = false) String authHeader,@Valid @RequestBody StartRequest startRequest) throws Exception {
         String token = authHeader.startsWith("Bearer ") ? authHeader.substring(7) : authHeader;
         if (!controlToken.equals(token.trim())){
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "Unauthorized"));
@@ -62,8 +63,12 @@ public class ClientController {
     }
 
     @GetMapping("/log")
-    private String getlog(){
-        return clientService.getLog();
+    private ResponseEntity<?> getlog(@RequestHeader(value = "X-Control-Token", required = false) String authHeader){
+        String token = authHeader.startsWith("Bearer ") ? authHeader.substring(7) : authHeader;
+        if (!controlToken.equals(token.trim())){
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "Unauthorized"));
+        }
+        return ResponseEntity.ok(registerService.getLog() + clientService.getLog());
     }
 
 

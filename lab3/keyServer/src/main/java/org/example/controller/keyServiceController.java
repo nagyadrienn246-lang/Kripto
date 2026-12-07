@@ -5,6 +5,8 @@ import lombok.RequiredArgsConstructor;
 import org.example.dto.RegisterRequest;
 import org.example.model.Registration;
 import org.example.service.KeyService;
+import org.osgi.annotation.bundle.Header;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -16,6 +18,8 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class keyServiceController {
     private final KeyService keyService;
+    @Value("${control.token}")
+    private String controlToken;
 
     @PostMapping("/register")
     public ResponseEntity register(@Valid @RequestBody RegisterRequest request){
@@ -35,7 +39,11 @@ public class keyServiceController {
     }
 
     @GetMapping("/log")
-    private String getlog(){
-        return keyService.getLog();
+    private ResponseEntity<?> getlog(@RequestHeader(value = "X-Control-Token", required = false) String authHeader){
+        String token = authHeader.startsWith("Bearer ") ? authHeader.substring(7) : authHeader;
+        if (!controlToken.equals(token.trim())){
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "Unauthorized"));
+        }
+        return ResponseEntity.ok(keyService.getLog());
     }
 }

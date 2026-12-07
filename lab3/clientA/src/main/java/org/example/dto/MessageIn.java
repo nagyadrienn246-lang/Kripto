@@ -29,7 +29,7 @@ public class MessageIn {
 
     @AssertTrue(message = "Invalid type")
     public boolean isTypeValid() {
-        if (type != "hello" && type!="ack" && type!="halfsecret" && type!="msg" && type!="bye")
+        if (!type.equals("hello") && !type.equals("ack") && !type.equals("halfsecret") && !type.equals("msg") && !type.equals("bye"))
         {
             return false;
         }
