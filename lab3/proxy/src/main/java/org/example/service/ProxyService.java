@@ -54,6 +54,7 @@ public class ProxyService {
 
 
         if (modell.getMode().equals("passive")){
+            victims.setMsgSent(0);
             victims.setBitflip(false);
             victims.setName1(modell.getVictims().getFirst());
             victims.setName2(modell.getVictims().getLast());
@@ -78,6 +79,9 @@ public class ProxyService {
         }
 
         if (modell.getMode().equals("bitflip")){
+            victims.setOriginal_amount(modell.getOriginal_amount());
+            victims.setTarget_amount(modell.getTarget_amount());
+            victims.setMsgSent(0);
             victims.setBitflip(true);
             victims.setName1(modell.getVictims().getFirst());
             victims.setName2(modell.getVictims().getLast());
@@ -118,9 +122,19 @@ public class ProxyService {
             currentVictims.setChosen(objectMapper.convertValue(payload.get("chosen"), Algorithm.class));
             send(messageIn, messageIn.getTo());
             appendLog(messageIn.getSession_id(), "chosen algoritmus kinyerve, tovabbitva neki: "+messageIn.getTo());
+
+            Algorithm aes128 = new Algorithm("AES-128", 16, "CBC", "SF");
+            if (currentVictims.getBitflip() && !currentVictims.getChosen().equals(aes128)){
+                appendLog(messageIn.getSession_id(), "hiba, a chosen algoritmus nem aes-128, cbc, sf "+messageIn.getTo());
+            }
         } else if (messageIn.getType().equals("halfsecret")){
 
-            if (messageIn.getFrom().equals(currentVictims.getInitiator())){
+            if (currentVictims.getBitflip()){
+                send(messageIn, messageIn.getTo());
+                appendLog(messageIn.getSession_id(), "tovabbitva neki: "+messageIn.getTo());
+            }
+
+            else if (messageIn.getFrom().equals(currentVictims.getInitiator())){
                 if (currentVictims.getInitiator().equals(currentVictims.getName1())){
                     byte[] partnerSecret = decryptRsaOaep(rsaKeyPair.getPrivate(), messageIn.getPayload());
                     currentVictims.setHalfsecret1(partnerSecret);
@@ -161,10 +175,32 @@ public class ProxyService {
             }
 
         } else if (messageIn.getType().equals("msg")) {
-            String plaintext = decryptMsg(currentVictims, sessionId, messageIn.getPayload());
-            checkAndLogTransfer(sessionId, plaintext);
-            appendLog(messageIn.getSession_id(), "kuldes, " + messageIn);
-            send(messageIn,messageIn.getTo());
+
+            if (currentVictims.getBitflip()){
+                // csak az elsoben van utalas
+                 if (currentVictims.getInitiator().equals(messageIn.getFrom()) && currentVictims.getMsgSent().equals(0)){
+                     byte[] payloadBytes = Base64.getDecoder().decode(messageIn.getPayload());
+                     byte[] origBytes = currentVictims.getOriginal_amount().getBytes(StandardCharsets.UTF_8);
+                     byte[] targetBytes = currentVictims.getTarget_amount().getBytes(StandardCharsets.UTF_8);
+
+                     for ( int i = 0; i < 9; i++){
+                         byte mask = (byte) (origBytes[i] ^ targetBytes[i]);
+                         payloadBytes[i + 7] = (byte) (payloadBytes[i + 7] ^ mask);
+                     }
+                     appendLog(messageIn.getSession_id(), "modositottuk az utalast");
+                     String modifiedPayload = Base64.getEncoder().encodeToString(payloadBytes);
+                     messageIn.setPayload(modifiedPayload);
+                     currentVictims.setMsgSent(1);
+                 }
+
+                appendLog(messageIn.getSession_id(), "kuldes, " + messageIn);
+                send(messageIn, messageIn.getTo());
+            } else {
+                String plaintext = decryptMsg(currentVictims, sessionId, messageIn.getPayload());
+                checkAndLogTransfer(sessionId, plaintext);
+                appendLog(messageIn.getSession_id(), "kuldes, " + messageIn);
+                send(messageIn, messageIn.getTo());
+            }
         } else if (messageIn.getType().equals("bye")) {
             sessions.remove(sessionId);
             appendLog(messageIn.getSession_id(), "kuldes, " + messageIn);
@@ -320,6 +356,9 @@ public class ProxyService {
         sessionVictims.setPubkey1(victims.getPubkey1());
         sessionVictims.setPubkey2(victims.getPubkey2());
         sessionVictims.setBitflip(victims.getBitflip());
+        sessionVictims.setMsgSent(0);
+        sessionVictims.setOriginal_amount(victims.getOriginal_amount());
+        sessionVictims.setTarget_amount(victims.getTarget_amount());
         return sessionVictims;
     }
 

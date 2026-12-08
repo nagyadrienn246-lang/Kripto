@@ -36,7 +36,7 @@ public class RegisterService {
     @Value("${public.url}")
     private String publicUrl;
 
-    @Value("${keyserver.url}")
+    @Value("${keyserver.url:}")
     private String initialKeyServerUrl;
 
     @Getter
@@ -57,10 +57,15 @@ public class RegisterService {
 
     @PostConstruct
     public void init() {
-        try {
-            modifyAfterConfigure(initialKeyServerUrl);
-        } catch (Exception e) {
-            appendLog("indulaskori regisztracio sikertelen (" + initialKeyServerUrl + "): " + e.getMessage());
+        if(initialKeyServerUrl== null || initialKeyServerUrl.isBlank()){
+            appendLog("indulaskori regisztracio kihagyva (nincs keyserver.url megadva)");
+            return;
+        }else {
+            try {
+                modifyAfterConfigure(initialKeyServerUrl);
+            } catch (Exception e) {
+                appendLog("indulaskori regisztracio sikertelen (" + initialKeyServerUrl + "): " + e.getMessage());
+            }
         }
     }
 
