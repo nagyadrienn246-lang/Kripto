@@ -6,6 +6,10 @@
       <excludeFolder url="file://$MODULE_DIR$/../../../keyServer/.gradle" />
       <excludeFolder url="file://$MODULE_DIR$/../../../keyServer/build" />
     </content>
+    <content url="file://$MODULE_DIR$/../../../keyServer">
+      <excludeFolder url="file://$MODULE_DIR$/../../../keyServer/.gradle" />
+      <excludeFolder url="file://$MODULE_DIR$/../../../keyServer/build" />
+    </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />
   </component>

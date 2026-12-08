@@ -41,6 +41,10 @@
       <sourceFolder url="file://$MODULE_DIR$/../../../../tombTitkosito/src/test/java" isTestSource="true" />
       <sourceFolder url="file://$MODULE_DIR$/../../../../tombTitkosito/src/test/resources" type="java-test-resource" />
     </content>
+    <content url="file://$MODULE_DIR$/../../../../tombTitkosito/src/test">
+      <sourceFolder url="file://$MODULE_DIR$/../../../../tombTitkosito/src/test/java" isTestSource="true" />
+      <sourceFolder url="file://$MODULE_DIR$/../../../../tombTitkosito/src/test/resources" type="java-test-resource" />
+    </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />
     <orderEntry type="module" module-name="lab3.tombTitkosito.main" />

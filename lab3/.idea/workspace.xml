@@ -4,10 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="bdcf269b-e584-4680-bd0a-40602a0a9848" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/../tombTitkosito/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/../tombTitkosito/build.gradle.kts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../tombTitkosito/src/main/java/org/example/ReadConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/../tombTitkosito/src/main/java/org/example/ReadConfig.java" afterDir="false" />
-    </list>
+    <list default="true" id="bfa05b03-e8bd-4146-b082-0b46dd77e79f" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -34,11 +31,12 @@
               <path>
                 <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
                 <item name="lab3" type="f1a62948:ProjectNode" />
-                <item name="Tasks" type="e4a08cd1:TasksNode" />
+                <item name="tombTitkosito" type="2d1252cf:ModuleNode" />
               </path>
               <path>
                 <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
                 <item name="lab3" type="f1a62948:ProjectNode" />
+                <item name="tombTitkosito" type="2d1252cf:ModuleNode" />
                 <item name="Dependencies" type="6de06a37:ExternalSystemViewDefaultContributor$MyDependenciesNode" />
               </path>
             </expand>
@@ -84,36 +82,36 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Downloaded.Files.Path.Enabled": "false",
-    "Gradle.Download Sources.executor": "Run",
-    "Gradle.IntegrationTest.executor": "Run",
-    "Gradle.KeyServerTest.executor": "Run",
-    "Gradle.SharedKeyTest (1).executor": "Run",
-    "Gradle.SharedKeyTest.executor": "Run",
-    "Gradle.SharedKeyTest.testAlgorithmSelectionWithAndWithoutMatch (1).executor": "Run",
-    "Gradle.SharedKeyTest.testAlgorithmSelectionWithAndWithoutMatch.executor": "Run",
-    "Gradle.SharedKeyTest.testRsaOaepRoundTrip.executor": "Run",
-    "Gradle.SharedKeyTest.testSharedKeyTestVector.executor": "Run",
-    "Gradle.lab3 [:org.example.Main.main()].executor": "Run",
-    "Gradle.lab3:keyServer [:keyServer:org.example.Main.main()].executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "Repository.Attach.Annotations": "false",
-    "Repository.Attach.JavaDocs": "false",
-    "Repository.Attach.Sources": "false",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "git-widget-placeholder": "titkosito",
-    "kotlin-language-version-configured": "true",
-    "onboarding.tips.debug.path": "D:/3.ev 1.felev/kripto/lab3/proxy/src/main/java/org/example/Main.java",
-    "project.structure.last.edited": "Modules",
-    "project.structure.proportion": "0.15",
-    "project.structure.side.proportion": "0.2"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Downloaded.Files.Path.Enabled&quot;: &quot;false&quot;,
+    &quot;Gradle.Download Sources.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.IntegrationTest.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.KeyServerTest.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.SharedKeyTest (1).executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.SharedKeyTest.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.SharedKeyTest.testAlgorithmSelectionWithAndWithoutMatch (1).executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.SharedKeyTest.testAlgorithmSelectionWithAndWithoutMatch.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.SharedKeyTest.testRsaOaepRoundTrip.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.SharedKeyTest.testSharedKeyTestVector.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.lab3 [:org.example.Main.main()].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.lab3:keyServer [:keyServer:org.example.Main.main()].executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;Repository.Attach.Annotations&quot;: &quot;false&quot;,
+    &quot;Repository.Attach.JavaDocs&quot;: &quot;false&quot;,
+    &quot;Repository.Attach.Sources&quot;: &quot;false&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;titkosito&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;onboarding.tips.debug.path&quot;: &quot;D:/3.ev 1.felev/kripto/lab3/proxy/src/main/java/org/example/Main.java&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
       <recent name="" />

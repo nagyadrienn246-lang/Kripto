@@ -6,6 +6,10 @@
       <excludeFolder url="file://$MODULE_DIR$/../../../../tombTitkosito/.gradle" />
       <excludeFolder url="file://$MODULE_DIR$/../../../../tombTitkosito/build" />
     </content>
+    <content url="file://$MODULE_DIR$/../../../../tombTitkosito">
+      <excludeFolder url="file://$MODULE_DIR$/../../../../tombTitkosito/.gradle" />
+      <excludeFolder url="file://$MODULE_DIR$/../../../../tombTitkosito/build" />
+    </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />
   </component>
