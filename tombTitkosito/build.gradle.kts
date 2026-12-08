@@ -1,5 +1,6 @@
 plugins {
     id("java")
+    kotlin("jvm") version "2.0.21"
 }
 
 group = "org.example"
@@ -15,6 +16,8 @@ dependencies {
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 
     implementation("com.fasterxml.jackson.core:jackson-databind:2.17.0")
+    compileOnly ("org.projectlombok:lombok")
+    annotationProcessor ("org.projectlombok:lombok")
 }
 
 tasks.test {

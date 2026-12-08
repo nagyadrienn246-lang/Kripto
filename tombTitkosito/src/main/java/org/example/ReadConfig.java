@@ -3,11 +3,13 @@ package org.example;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Base64;
 
 public class ReadConfig {
+
     public static class Config {
         @JsonProperty("blocksize")
         public int blocksize;
@@ -26,6 +28,33 @@ public class ReadConfig {
 
         @JsonProperty("padding")
         public String padding;
+
+        public Config() {
+        }
+
+        public void setCipher(String cipher) {
+            this.cipher = cipher;
+        }
+
+        public void setBlocksize(int blocksize) {
+            this.blocksize = blocksize;
+        }
+
+        public void setKeyBase64(String keyBase64) {
+            this.keyBase64 = keyBase64;
+        }
+
+        public void setMode(String mode) {
+            this.mode = mode;
+        }
+
+        public void setIvBase64(String ivBase64) {
+            this.ivBase64 = ivBase64;
+        }
+
+        public void setPadding(String padding) {
+            this.padding = padding;
+        }
 
         public byte[] getKeyBytes() {
             return keyBase64 != null ? Base64.getDecoder().decode(keyBase64) : null;
