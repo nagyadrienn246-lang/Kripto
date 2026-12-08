@@ -23,7 +23,7 @@ jobs:
         working-directory: lab3
         run: |
           chmod +x gradlew
-          ./gradlew clean build -x test
+          ./gradlew clean :keyServer:bootJar :clientA:bootJar :proxy:bootJar
 
   deploy-keyserver:
     needs: build-and-verify
