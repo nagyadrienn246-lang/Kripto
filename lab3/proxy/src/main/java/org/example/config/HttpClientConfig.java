@@ -12,7 +12,7 @@ public class HttpClientConfig {
     @Bean
     public RestClient restClient() {
         SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
-        factory.setConnectTimeout(Duration.ofSeconds(30));
+        factory.setConnectTimeout(Duration.ofSeconds(60));
         factory.setReadTimeout(Duration.ofSeconds(60));
 
         return RestClient.builder()
