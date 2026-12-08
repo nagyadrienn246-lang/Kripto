@@ -1,10 +1,11 @@
 FROM eclipse-temurin:21-jdk-alpine AS build
 WORKDIR /app
 COPY . .
-RUN sed -i 's/\r$//' gradlew && chmod +x gradlew && ./gradlew clean :proxy:bootJar -x test --stacktrace
+WORKDIR /app/lab3
+RUN sed -i 's/\r$//' gradlew && chmod +x gradlew && ./gradlew clean :proxy:bootJar -x test
 
 FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
-COPY --from=build /app/proxy/build/libs/*.jar app.jar
+COPY --from=build /app/lab3/proxy/build/libs/*.jar app.jar
 EXPOSE 8080
 ENTRYPOINT ["java", "-jar", "app.jar"]
