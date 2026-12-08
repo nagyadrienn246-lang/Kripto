@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile name="Gradle Imported" enabled="true">
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.projectlombok/lombok/1.18.46/a5cfe99fdf320e84955ef653f2ce1bf789d11385/lombok-1.18.46.jar" />
+        </processorPath>
+        <module name="lab3.main" />
+        <module name="lab3.proxy.main" />
+        <module name="lab3.clientA.main" />
+        <module name="lab3.keyServer.main" />
+      </profile>
+    </annotationProcessing>
+    <bytecodeTargetLevel target="25" />
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="lab3" options="-parameters" />
+      <module name="lab3.clientA" options="-parameters" />
+      <module name="lab3.clientA.main" options="-parameters" />
+      <module name="lab3.clientA.test" options="-parameters" />
+      <module name="lab3.keyServer" options="-parameters" />
+      <module name="lab3.keyServer.main" options="-parameters" />
+      <module name="lab3.keyServer.test" options="-parameters" />
+      <module name="lab3.main" options="-parameters" />
+      <module name="lab3.proxy" options="-parameters" />
+      <module name="lab3.proxy.main" options="-parameters" />
+      <module name="lab3.proxy.test" options="-parameters" />
+      <module name="lab3.test" options="-parameters" />
+    </option>
+  </component>
+</project>

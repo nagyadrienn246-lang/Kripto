@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta http-equiv="x-ua-compatible" content="IE=edge"/>
+<title>Test results - Class KeyServerTest</title>
+<link href="../css/base-style.css" rel="stylesheet" type="text/css"/>
+<link href="../css/style.css" rel="stylesheet" type="text/css"/>
+<script src="../js/report.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="content">
+<h1>Class KeyServerTest</h1>
+<div class="breadcrumbs">
+<a href="../index.html">all</a> &gt; 
+<a href="../packages/default-package.html">default-package</a> &gt; KeyServerTest</div>
+<div id="summary">
+<table>
+<tr>
+<td>
+<div class="summaryGroup">
+<table>
+<tr>
+<td>
+<div class="infoBox" id="tests">
+<div class="counter">1</div>
+<p>tests</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="failures">
+<div class="counter">0</div>
+<p>failures</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="ignored">
+<div class="counter">0</div>
+<p>ignored</p>
+</div>
+</td>
+<td>
+<div class="infoBox" id="duration">
+<div class="counter">1.053s</div>
+<p>duration</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</td>
+<td>
+<div class="infoBox success" id="successRate">
+<div class="percent">100%</div>
+<p>successful</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="tab-container">
+<ul class="tabLinks">
+<li>
+<a href="#">Tests</a>
+</li>
+<li>
+<a href="#">Standard output</a>
+</li>
+<li>
+<a href="#">Standard error</a>
+</li>
+</ul>
+<div class="tab">
+<h2>Tests</h2>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Duration</th>
+<th>Result</th>
+</tr>
+</thead>
+<tr>
+<td class="success">testRegisterLookupOverwriteAndErrors()</td>
+<td class="success">1.053s</td>
+<td class="success">passed</td>
+</tr>
+</table>
+</div>
+<div class="tab">
+<h2>Standard output</h2>
+<span class="code">
+<pre id="class-stdout">
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.1)
+
+2026-12-08T17:42:19.512+02:00  INFO 3924 --- [    Test worker] KeyServerTest                            : Starting KeyServerTest using Java 25.0.4.1 with PID 3924 (started by Adrienn in D:\3.ev 1.felev\kripto\lab3\keyServer)
+2026-12-08T17:42:19.516+02:00  INFO 3924 --- [    Test worker] KeyServerTest                            : No active profile set, falling back to 1 default profile: &quot;default&quot;
+2026-12-08T17:42:21.179+02:00  INFO 3924 --- [    Test worker] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-08T17:42:21.180+02:00  INFO 3924 --- [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-08T17:42:21.185+02:00  INFO 3924 --- [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-12-08T17:42:21.246+02:00  INFO 3924 --- [    Test worker] KeyServerTest                            : Started KeyServerTest in 2.141 seconds (process running for 3.952)
+2026-12-08T17:42:22.205+02:00  INFO 3924 --- [    Test worker] org.example.service.KeyService           : 2026-12-08T17:42:22.205215900, KeyServer, session_id: -, regisztracio (POST /register), client_id: xyam0321-1, url: http://localhost:8081, pubkey:  n =ae2c5c5cb25cb63ca261e1f1f9c0483f19a8f1a0216ff9b468c97d6f641e30c18a3dedee5720237f4f4454c1ac33688fad25cdaccc7050f1d8d7dbd8c436a1eb95b4a313a938d4a8c3a71e562eb5ebd412a842977cd0ac3d1a140adb370bf5bd1a2601bb1b33fe3f18f145636470f465be51bf0cb5322b8a5783a2291ff327cf6ef06e0beebf8bae3cf51dda389a1a296111fb969a26c1493568cbaca86b7c2735c8b537569cfef72a9525a984ddf8ec5d5ec869599408bcc02f06db9407ca9e660f51ae4715799e3476427c0be5a443961be934294a2e0190fd08982b60f4e4a99b7c0dff5b961e0653e3a07b2062ae5b8e4299546ed8253795cd92e814108b, e =010001}
+2026-12-08T17:42:22.240+02:00  INFO 3924 --- [    Test worker] org.example.service.KeyService           : 2026-12-08T17:42:22.240323700, KeyServer, session_id: -, lekerdezes (GET /lookup/xyam0321-1), talalat -&gt; url: http://localhost:8081, pubkey:  n =ae2c5c5cb25cb63ca261e1f1f9c0483f19a8f1a0216ff9b468c97d6f641e30c18a3dedee5720237f4f4454c1ac33688fad25cdaccc7050f1d8d7dbd8c436a1eb95b4a313a938d4a8c3a71e562eb5ebd412a842977cd0ac3d1a140adb370bf5bd1a2601bb1b33fe3f18f145636470f465be51bf0cb5322b8a5783a2291ff327cf6ef06e0beebf8bae3cf51dda389a1a296111fb969a26c1493568cbaca86b7c2735c8b537569cfef72a9525a984ddf8ec5d5ec869599408bcc02f06db9407ca9e660f51ae4715799e3476427c0be5a443961be934294a2e0190fd08982b60f4e4a99b7c0dff5b961e0653e3a07b2062ae5b8e4299546ed8253795cd92e814108b, e =010001}
+2026-12-08T17:42:22.286+02:00  INFO 3924 --- [    Test worker] org.example.service.KeyService           : 2026-12-08T17:42:22.286625500, KeyServer, session_id: -, regisztracio (POST /register), client_id: xyam0321-1, url: http://localhost:9091, pubkey:  n =ac187425239ae752638095e3cbf2b51049492345b6b6640bc073c835d42573a0caa65609e7ce0d5effb9320702920937ce4c6688e7e2b29b990f1addb676bfe1242fa9b4befd5602b097b455737acbd4c8f17d238f44ba21b9cc7725f1022b012df249fc287bb186f57b99ad9f63783104da0addb9b36146283ddad0072c8c40612c098f5cd58cc44dbbd132ca8814bc5f72117f42e18e07a616add5b63200c2c6b9ef6a6717b2d63ef083523d85f8b76557167a3e54b22536bdfa821fa95ffc00533b08a7f201f77554d552f0d4effcb3960ce3db1e23303030271477eb63c78255b45264ae5653b3fc8810c85ea9bbb59a5d9a8468a3d16c8e2f912260be13, e =010001}
+2026-12-08T17:42:22.288+02:00  INFO 3924 --- [    Test worker] org.example.service.KeyService           : 2026-12-08T17:42:22.288632100, KeyServer, session_id: -, lekerdezes (GET /lookup/xyam0321-1), talalat -&gt; url: http://localhost:9091, pubkey:  n =ac187425239ae752638095e3cbf2b51049492345b6b6640bc073c835d42573a0caa65609e7ce0d5effb9320702920937ce4c6688e7e2b29b990f1addb676bfe1242fa9b4befd5602b097b455737acbd4c8f17d238f44ba21b9cc7725f1022b012df249fc287bb186f57b99ad9f63783104da0addb9b36146283ddad0072c8c40612c098f5cd58cc44dbbd132ca8814bc5f72117f42e18e07a616add5b63200c2c6b9ef6a6717b2d63ef083523d85f8b76557167a3e54b22536bdfa821fa95ffc00533b08a7f201f77554d552f0d4effcb3960ce3db1e23303030271477eb63c78255b45264ae5653b3fc8810c85ea9bbb59a5d9a8468a3d16c8e2f912260be13, e =010001}
+2026-12-08T17:42:22.290+02:00  INFO 3924 --- [    Test worker] org.example.service.KeyService           : 2026-12-08T17:42:22.290831800, KeyServer, session_id: -, lekerdezes (GET /lookup/xyam0321-99), nincs talalat (404)
+2026-12-08T17:42:22.312+02:00  WARN 3924 --- [    Test worker] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [0] in public org.springframework.http.ResponseEntity org.example.controller.keyServiceController.register(org.example.dto.RegisterRequest) with 3 errors: [Field error in object 'registerRequest' on field 'url': rejected value []; codes [NotBlank.registerRequest.url,NotBlank.url,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [registerRequest.url,url]; arguments []; default message [url]]; default message [must not be blank]] [Field error in object 'registerRequest' on field 'client_id': rejected value [rossz-id]; codes [Pattern.registerRequest.client_id,Pattern.client_id,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [registerRequest.client_id,client_id]; arguments []; default message [client_id],[Ljakarta.validation.constraints.Pattern$Flag;@59c08cf1,^[a-z]{2}(i|a|k)m[0-9]{4}-[0-9]+$]; default message [must match &quot;^[a-z]{2}(i|a|k)m[0-9]{4}-[0-9]+$&quot;]] [Field error in object 'registerRequest' on field 'pubkeyValid': rejected value [false]; codes [AssertTrue.registerRequest.pubkeyValid,AssertTrue.pubkeyValid,AssertTrue.boolean,AssertTrue]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [registerRequest.pubkeyValid,pubkeyValid]; arguments []; default message [pubkeyValid]]; default message [Invalid pubkey]] ]
+</pre>
+<button class="clipboard-copy-btn" aria-label="Copy to clipboard" data-copy-element-id="class-stdout">Copy</button>
+</span>
+</div>
+<div class="tab">
+<h2>Standard error</h2>
+<span class="code">
+<pre id="class-stderr">Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (C:\Users\Adrienn\.gradle\caches\modules-2\files-2.1\net.bytebuddy\byte-buddy-agent\1.18.11\82212e5b3633e7a65fca8bec525762cfb6c9bae4\byte-buddy-agent-1.18.11.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+</pre>
+<button class="clipboard-copy-btn" aria-label="Copy to clipboard" data-copy-element-id="class-stderr">Copy</button>
+</span>
+</div>
+</div>
+<div id="footer">
+<p>
+<div>
+<label class="hidden" id="label-for-line-wrapping-toggle" for="line-wrapping-toggle">Wrap lines
+<input id="line-wrapping-toggle" type="checkbox" autocomplete="off"/>
+</label>
+</div>Generated by 
+<a href="https://www.gradle.org">Gradle 9.2.0</a> at Dec 8, 2026, 5:42:22 PM</p>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/lab3.iml" filepath="$PROJECT_DIR$/lab3.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/clientA/lab3.clientA.iml" filepath="$PROJECT_DIR$/.idea/modules/clientA/lab3.clientA.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/clientA/lab3.clientA.main.iml" filepath="$PROJECT_DIR$/.idea/modules/clientA/lab3.clientA.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/clientA/lab3.clientA.test.iml" filepath="$PROJECT_DIR$/.idea/modules/clientA/lab3.clientA.test.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/keyServer/lab3.keyServer.iml" filepath="$PROJECT_DIR$/.idea/modules/keyServer/lab3.keyServer.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/keyServer/lab3.keyServer.main.iml" filepath="$PROJECT_DIR$/.idea/modules/keyServer/lab3.keyServer.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/keyServer/lab3.keyServer.test.iml" filepath="$PROJECT_DIR$/.idea/modules/keyServer/lab3.keyServer.test.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/lab3.main.iml" filepath="$PROJECT_DIR$/.idea/modules/lab3.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/proxy/lab3.proxy.iml" filepath="$PROJECT_DIR$/.idea/modules/proxy/lab3.proxy.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/proxy/lab3.proxy.main.iml" filepath="$PROJECT_DIR$/.idea/modules/proxy/lab3.proxy.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/proxy/lab3.proxy.test.iml" filepath="$PROJECT_DIR$/.idea/modules/proxy/lab3.proxy.test.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/lab3.test.iml" filepath="$PROJECT_DIR$/.idea/modules/lab3.test.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/704228647/lab3.tombTitkosito.iml" filepath="$PROJECT_DIR$/.idea/modules/704228647/lab3.tombTitkosito.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/704228647/lab3.tombTitkosito.main.iml" filepath="$PROJECT_DIR$/.idea/modules/704228647/lab3.tombTitkosito.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/704228647/lab3.tombTitkosito.test.iml" filepath="$PROJECT_DIR$/.idea/modules/704228647/lab3.tombTitkosito.test.iml" />
+    </modules>
+  </component>
+</project>

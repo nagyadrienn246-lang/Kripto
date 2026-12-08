@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.example.SharedKeyTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-08T15:42:16.093Z" hostname="LAPTOP-34CBUGIG" time="0.403">
+  <properties/>
+  <testcase name="testSharedKeyTestVector()" classname="org.example.SharedKeyTest" time="0.006"/>
+  <testcase name="testRsaOaepRoundTrip()" classname="org.example.SharedKeyTest" time="0.383"/>
+  <testcase name="testEnvelopeAndTransferParsing()" classname="org.example.SharedKeyTest" time="0.008"/>
+  <testcase name="testAlgorithmSelectionWithAndWithoutMatch()" classname="org.example.SharedKeyTest" time="0.002"/>
+  <system-out><![CDATA[2026-12-08T17:42:16.098+02:00  INFO 22568 --- [    Test worker] org.example.service.ClientService        : 2026-12-08T17:42:16.098502800, Kliens: null, session_id: test-session, kozos szimmetrikus kulcs: fdeab9acf3710362bd2658cdc9a29e8f
+2026-12-08T17:42:16.493+02:00  INFO 22568 --- [    Test worker] org.example.service.ClientService        : 2026-12-08T17:42:16.493055400, Kliens: null, session_id: a1b2c3d4e5f60718, UTALAS osszeg=000000100 token=3f9a1c0b7d2e4a65 megjegyzes=Utalas a 3. laborban
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
