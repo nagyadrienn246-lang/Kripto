@@ -5,6 +5,12 @@ build/
 !**/src/test/**/build/
 .kotlin
 
+*.key
+*.pem
+ca.key
+ca.pem
+ca.cnf
+
 .env
 .env.*
 

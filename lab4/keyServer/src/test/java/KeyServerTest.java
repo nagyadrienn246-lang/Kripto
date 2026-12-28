@@ -1,4 +1,4 @@
-import org.example.Main;
+import org.example.ServerMain;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -11,7 +11,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 
-@SpringBootTest(classes = Main.class)
+@SpringBootTest(classes = ServerMain.class)
 @AutoConfigureMockMvc
 public class KeyServerTest {
     @Autowired

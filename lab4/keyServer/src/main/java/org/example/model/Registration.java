@@ -11,5 +11,5 @@ import java.util.Map;
 public class Registration {
     private String client_id;
     private String url;
-    private Map<String,String> pubkey;
+    private String cert;
 }

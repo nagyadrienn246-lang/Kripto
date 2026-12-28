@@ -11,5 +11,8 @@ import java.util.List;
 public class ConfigureRequest {
     @NotBlank
     private String keyserver;
+    private String ca_url;
+    private String ca_fingerprint;
+    private String registration_code;
     private List<Algorithm> algorithms;
 }

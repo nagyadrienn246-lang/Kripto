@@ -19,8 +19,8 @@ public class Victims {
     String target_amount;
     String url1;
     String url2;
-    Map<String, String> pubkey1;
-    Map<String, String> pubkey2;
+    String cert1;
+    String cert2;
     Algorithm chosen;
     private byte[] halfsecret1;
     private byte[] halfsecret2;

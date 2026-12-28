@@ -3,6 +3,12 @@ package org.example.service;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.bouncycastle.asn1.x500.X500Name;
+import org.bouncycastle.cert.X509v3CertificateBuilder;
+import org.bouncycastle.cert.jcajce.JcaX509CertificateConverter;
+import org.bouncycastle.cert.jcajce.JcaX509v3CertificateBuilder;
+import org.bouncycastle.operator.ContentSigner;
+import org.bouncycastle.operator.jcajce.JcaContentSignerBuilder;
 import org.example.CipherEngine;
 import org.example.ReadConfig;
 import org.example.dto.MessageIn;
@@ -24,16 +30,14 @@ import javax.crypto.spec.PSource;
 import java.math.BigInteger;
 import java.nio.charset.StandardCharsets;
 import java.security.*;
+import java.security.cert.X509Certificate;
 import java.security.interfaces.RSAPrivateKey;
 import java.security.interfaces.RSAPublicKey;
 import java.security.spec.MGF1ParameterSpec;
 import java.security.spec.RSAKeyGenParameterSpec;
 import java.security.spec.RSAPublicKeySpec;
 import java.time.LocalDateTime;
-import java.util.Arrays;
-import java.util.Base64;
-import java.util.HexFormat;
-import java.util.Map;
+import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
 @Service
@@ -65,7 +69,7 @@ public class ProxyService {
                     .body(Partner.class);
 
             victims.setUrl1(partner1.getUrl());
-            victims.setPubkey1(partner1.getPubkey());
+            victims.setCert1(partner1.getCert());
 
             Partner partner2 = restClient.get()
                     .uri(modell.getKeyServer() + "/lookup/{id}", victims.getName2())
@@ -73,7 +77,8 @@ public class ProxyService {
                     .body(Partner.class);
 
             victims.setUrl2(partner2.getUrl());
-            victims.setPubkey2(partner2.getPubkey());
+            victims.setCert2(partner2.getCert());
+
 
             modifyAfterConfigure(modell.getKeyServer(), victims.getName1(), victims.getName2());
         }
@@ -92,7 +97,7 @@ public class ProxyService {
                     .body(Partner.class);
 
             victims.setUrl1(partner1.getUrl());
-            victims.setPubkey1(partner1.getPubkey());
+            victims.setCert1(partner1.getCert());
 
             Partner partner2 = restClient.get()
                     .uri(modell.getKeyServer() + "/lookup/{id}", victims.getName2())
@@ -100,15 +105,19 @@ public class ProxyService {
                     .body(Partner.class);
 
             victims.setUrl2(partner2.getUrl());
-            victims.setPubkey2(partner2.getPubkey());
+            victims.setCert2(partner2.getCert());
 
-            regist(victims.getName1(), modell.getKeyServer(), victims.getPubkey1().get("n"), victims.getPubkey1().get("e"));
-            regist(victims.getName2(), modell.getKeyServer(), victims.getPubkey2().get("n"), victims.getPubkey2().get("e"));
+            regist(victims.getName1(), modell.getKeyServer(), victims.getCert1());
+            regist(victims.getName2(), modell.getKeyServer(), victims.getCert2());
+
         }
     }
 
     @Async
     public void processEnvelope(MessageIn messageIn) throws Exception {
+        try {
+
+
         String sessionId = messageIn.getSession_id();
         Victims currentVictims = sessions.computeIfAbsent(sessionId, id -> createSessionVictims());
         appendLog(messageIn.getSession_id(), "fogadas, " + messageIn);
@@ -139,7 +148,7 @@ public class ProxyService {
                     byte[] partnerSecret = decryptRsaOaep(rsaKeyPair.getPrivate(), messageIn.getPayload());
                     currentVictims.setHalfsecret1(partnerSecret);
                     appendLog(messageIn.getSession_id(), " Kezdemenyzeyo partner feltitok visszafejtve: " + HexFormat.of().formatHex(partnerSecret));
-                    String encryptedSecret = encryptRsaOaep(buildRsaPublicKey(currentVictims.getPubkey2()), partnerSecret);
+                    String encryptedSecret = encryptRsaOaep(extractPublicKeyFromCert(currentVictims.getCert2()), partnerSecret);
                     MessageIn hsEnvelope = new MessageIn("halfsecret", messageIn.getFrom(), messageIn.getTo(), messageIn.getSession_id(), encryptedSecret);
                     appendLog(messageIn.getSession_id(), "kuldes, " + hsEnvelope);
                     send(hsEnvelope, messageIn.getTo());
@@ -147,7 +156,7 @@ public class ProxyService {
                     byte[] partnerSecret = decryptRsaOaep(rsaKeyPair.getPrivate(), messageIn.getPayload());
                     currentVictims.setHalfsecret2(partnerSecret);
                     appendLog(messageIn.getSession_id(), " Kezdemenyezo partner feltitok visszafejtve: " + HexFormat.of().formatHex(partnerSecret));
-                    String encryptedSecret = encryptRsaOaep(buildRsaPublicKey(currentVictims.getPubkey1()), partnerSecret);
+                    String encryptedSecret = encryptRsaOaep(extractPublicKeyFromCert(currentVictims.getCert1()), partnerSecret);
                     MessageIn hsEnvelope = new MessageIn("halfsecret", messageIn.getFrom(), messageIn.getTo(), messageIn.getSession_id(), encryptedSecret);
                     appendLog(messageIn.getSession_id(), "kuldes, " + hsEnvelope);
                     send(hsEnvelope, messageIn.getTo());
@@ -157,7 +166,7 @@ public class ProxyService {
                     byte[] partnerSecret = decryptRsaOaep(rsaKeyPair.getPrivate(), messageIn.getPayload());
                     currentVictims.setHalfsecret1(partnerSecret);
                     appendLog(messageIn.getSession_id(), " Valaszolo partner feltitok visszafejtve: " + HexFormat.of().formatHex(partnerSecret));
-                    String encryptedSecret = encryptRsaOaep(buildRsaPublicKey(currentVictims.getPubkey2()), partnerSecret);
+                    String encryptedSecret = encryptRsaOaep(extractPublicKeyFromCert(currentVictims.getCert2()), partnerSecret);
                     MessageIn hsEnvelope = new MessageIn("halfsecret", messageIn.getFrom(), messageIn.getTo(), messageIn.getSession_id(), encryptedSecret);
                     appendLog(messageIn.getSession_id(), "kuldes, " + hsEnvelope);
                     send(hsEnvelope, messageIn.getTo());
@@ -165,7 +174,7 @@ public class ProxyService {
                     byte[] partnerSecret = decryptRsaOaep(rsaKeyPair.getPrivate(), messageIn.getPayload());
                     currentVictims.setHalfsecret2(partnerSecret);
                     appendLog(messageIn.getSession_id(), " Valaszolo partner feltitok visszafejtve: " + HexFormat.of().formatHex(partnerSecret));
-                    String encryptedSecret = encryptRsaOaep(buildRsaPublicKey(currentVictims.getPubkey1()), partnerSecret);
+                    String encryptedSecret = encryptRsaOaep(extractPublicKeyFromCert(currentVictims.getCert1()), partnerSecret);
                     MessageIn hsEnvelope = new MessageIn("halfsecret", messageIn.getFrom(), messageIn.getTo(), messageIn.getSession_id(), encryptedSecret);
                     appendLog(messageIn.getSession_id(), "kuldes, " + hsEnvelope);
                     send(hsEnvelope, messageIn.getTo());
@@ -206,7 +215,33 @@ public class ProxyService {
             appendLog(messageIn.getSession_id(), "kuldes, " + messageIn);
             send(messageIn, messageIn.getTo());
         }
+        } catch (Exception e) {
+            appendLog(messageIn.getSession_id(),
+                    "TAMADAS MEGSZAKADT (" + messageIn.getType() + "): "
+                            + e.getClass().getSimpleName() + " - " + e.getMessage());
+        }
     }
+
+    // BouncyCastle segítségével önaláírt X.509 tanúsítvány a proxy saját kulcsához
+    private String generateSelfSignedCertPem(String clientId, KeyPair kp) throws Exception {
+        X500Name subject = new X500Name("CN=" + clientId);
+        BigInteger serial = new BigInteger(64, new SecureRandom()).abs().add(BigInteger.ONE);
+        Date notBefore = new Date(System.currentTimeMillis() - 60_000L);
+        Date notAfter = new Date(System.currentTimeMillis() + 86_400_000L);
+
+        X509v3CertificateBuilder builder = new JcaX509v3CertificateBuilder(
+                subject, serial, notBefore, notAfter, subject, kp.getPublic()
+        );
+        ContentSigner signer = new JcaContentSignerBuilder("SHA256withRSA").build(kp.getPrivate());
+        X509Certificate cert = new JcaX509CertificateConverter()
+                .getCertificate(builder.build(signer));
+
+        return "-----BEGIN CERTIFICATE-----\n"
+                + Base64.getMimeEncoder(64, "\n".getBytes(StandardCharsets.US_ASCII))
+                .encodeToString(cert.getEncoded())
+                + "\n-----END CERTIFICATE-----\n";
+    }
+
 
     public void deriveSharedKey(Victims currentVictims, String sessionId) throws Exception {
         byte[] keyB, keyA;
@@ -268,18 +303,18 @@ public class ProxyService {
                 + ", e=" + HexFormat.of().formatHex(eBytes)
                 + ", d=" + HexFormat.of().formatHex(dBytes));
 
-        String nBase64 = Base64.getEncoder().encodeToString(nBytes);
-        String eBase64 = Base64.getEncoder().encodeToString(eBytes); // "AQAB"
+        String fakeCert1 = generateSelfSignedCertPem(clientId, this.rsaKeyPair);
+        String fakeCert2 = generateSelfSignedCertPem(clientId2, this.rsaKeyPair);
 
-        regist(clientId, currentKeyServerUrl, nBase64,eBase64);
-        regist(clientId2, currentKeyServerUrl,nBase64,eBase64);
+        regist(clientId, currentKeyServerUrl, fakeCert1);
+        regist(clientId2, currentKeyServerUrl, fakeCert2);
 
     }
 
-    public void regist(String clientId, String currentKeyServerUrl, String nBase64, String eBase64){
-        Partner regist = new Partner(clientId, publicUrl, Map.of( "n", nBase64, "e", eBase64));
+    public void regist(String clientId, String currentKeyServerUrl, String certPem) {
+        Partner regist = new Partner(clientId, publicUrl, certPem);
 
-        appendLog("-","regisztracio kuldese (POST " + currentKeyServerUrl + "/register), url: " + publicUrl);
+        appendLog("-", "regisztracio kuldese (POST " + currentKeyServerUrl + "/register), url: " + publicUrl);
 
         restClient.post()
                 .uri(currentKeyServerUrl + "/register")
@@ -288,7 +323,7 @@ public class ProxyService {
                 .retrieve()
                 .toBodilessEntity();
 
-        appendLog("-","regisztracio sikeres (" + currentKeyServerUrl + "/register)");
+        appendLog("-", "regisztracio sikeres (" + currentKeyServerUrl + "/register)");
     }
 
     private byte[] toUnsignedBytes(BigInteger value) {
@@ -331,17 +366,13 @@ public class ProxyService {
         return cipher.doFinal(cipherBytes);
     }
 
-    private PublicKey buildRsaPublicKey(Map<String, String> pubkey) throws Exception {
-        byte[] nBytes = Base64.getDecoder().decode(pubkey.get("n"));
-        byte[] eBytes = Base64.getDecoder().decode(pubkey.get("e"));
-
-        BigInteger modulus = new BigInteger(1, nBytes);
-        BigInteger exponent = new BigInteger(1, eBytes);
-
-        RSAPublicKeySpec spec = new RSAPublicKeySpec(modulus, exponent);
-        KeyFactory factory = KeyFactory.getInstance("RSA");
-        return factory.generatePublic(spec);
+    private PublicKey extractPublicKeyFromCert(String certPem) throws Exception {
+        java.security.cert.CertificateFactory cf = java.security.cert.CertificateFactory.getInstance("X.509");
+        java.security.cert.X509Certificate cert = (java.security.cert.X509Certificate) cf.generateCertificate(
+                new java.io.ByteArrayInputStream(certPem.getBytes(StandardCharsets.UTF_8)));
+        return cert.getPublicKey();
     }
+
 
     public String getLog(){
         return logok.toString();
@@ -353,8 +384,8 @@ public class ProxyService {
         sessionVictims.setName2(victims.getName2());
         sessionVictims.setUrl1(victims.getUrl1());
         sessionVictims.setUrl2(victims.getUrl2());
-        sessionVictims.setPubkey1(victims.getPubkey1());
-        sessionVictims.setPubkey2(victims.getPubkey2());
+        sessionVictims.setCert1(victims.getCert1());
+        sessionVictims.setCert2(victims.getCert2());
         sessionVictims.setBitflip(victims.getBitflip());
         sessionVictims.setMsgSent(0);
         sessionVictims.setOriginal_amount(victims.getOriginal_amount());

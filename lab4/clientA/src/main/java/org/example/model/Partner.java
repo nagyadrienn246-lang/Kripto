@@ -14,5 +14,5 @@ public class Partner {
 
     private String url;
 
-    private Map<String, String> pubkey;
+    private String cert;
 }

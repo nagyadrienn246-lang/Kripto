@@ -24,28 +24,15 @@ public class KeyService {
         logok.append(line).append("\n");
     }
 
-    private String formatPubkeyHex(Map<String, String> pubkey) {
-        if (pubkey == null) {
-            return "null";
-        }
-        String nHex = pubkey.get("n") != null
-                ? HexFormat.of().formatHex(Base64.getDecoder().decode(pubkey.get("n")))
-                : "null";
-        String eHex = pubkey.get("e") != null
-                ? HexFormat.of().formatHex(Base64.getDecoder().decode(pubkey.get("e")))
-                : "null";
-        return  " n =" + nHex + ", e =" + eHex + "}";
-    }
-
     public Registration save(RegisterRequest request) {
         appendLog("regisztracio (POST /register), client_id: " + request.getClient_id()
                 + ", url: " + request.getUrl()
-                + ", pubkey: " + formatPubkeyHex(request.getPubkey()));
+                + ", cert: " + request.getCert());
 
         Registration client = new Registration(
                 request.getClient_id(),
                 request.getUrl(),
-                request.getPubkey()
+                request.getCert()
         );
 
         storage.put(client.getClient_id(), client);
@@ -61,7 +48,7 @@ public class KeyService {
         if (found.isPresent()) {
             Registration reg = found.get();
             appendLog("lekerdezes (GET /lookup/" + clientId + "), talalat -> url: " + reg.getUrl()
-                    + ", pubkey: " + formatPubkeyHex(reg.getPubkey()));
+                    + ", cert: " + reg.getCert());
         } else {
             appendLog("lekerdezes (GET /lookup/" + clientId + "), nincs talalat (404)");
         }
