@@ -1,0 +1,38 @@
+[
+  {
+    "cipher": "AES-256",
+    "blocksize": 16,
+    "mode": "CTR",
+    "padding": "SF"
+  },
+  {
+    "cipher": "AES-128",
+    "blocksize": 16,
+    "mode": "CBC",
+    "padding": "SF"
+  },
+  {
+    "cipher": "AES-192",
+    "blocksize": 16,
+    "mode": "CFB",
+    "padding": "SF"
+  },
+  {
+    "cipher": "3DES",
+    "blocksize": 8,
+    "mode": "OFB",
+    "padding": "SF"
+  },
+  {
+    "cipher": "DES",
+    "blocksize": 8,
+    "mode": "CBC",
+    "padding": "SF"
+  },
+  {
+    "cipher": "VIGENERE-BIN",
+    "blocksize": 8,
+    "mode": "ECB",
+    "padding": "SF"
+  }
+]
