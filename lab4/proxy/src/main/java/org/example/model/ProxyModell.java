@@ -17,4 +17,7 @@ public class ProxyModell {
     String mode;
     String original_amount;
     String target_amount;
+    String impersonate;
+    String private_key;
+    String cert;
 }

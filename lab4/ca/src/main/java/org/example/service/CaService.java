@@ -116,19 +116,26 @@ public class CaService {
 
     public void setCodes(Map<String, String> codes) {
         for (Map.Entry<String, String> entry : codes.entrySet()) {
-            registrationCodes.put(entry.getKey(), entry.getValue());
-            usedCodes.remove(entry.getKey());
+            String clientId = entry.getKey();
+            String code = entry.getValue();
+            if (usedCodes.contains(code)) {
+                addLog("FIGYELMEZTETÉS (/control/codes) client_id=" + clientId + " - ez a kód már korábban fel lett használva!");
+                continue;
+            }
+            registrationCodes.put(clientId, code);
         }
         addLog("Regisztrációs kódok frissítve (" + codes.size() + " kliens): " + codes.keySet());
     }
 
     public String issueCertificate(String clientId, String csrPem, String registrationCode) {
-        //403
+
+        // 403
         String expectedCode = registrationCodes.get(clientId);
-        if (expectedCode == null || !expectedCode.equals(registrationCode) || usedCodes.contains(clientId)) {
+        if (expectedCode == null || !expectedCode.equals(registrationCode) || usedCodes.contains(registrationCode)) {
             addLog("ELUTASÍTVA (/issue) client_id=" + clientId + " - ok: érvénytelen vagy már felhasznált regisztrációs kód");
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Invalid or already used registration code");
         }
+
 
         // 400
         PKCS10CertificationRequest csr;
@@ -191,7 +198,7 @@ public class CaService {
         }
 
 
-        usedCodes.add(clientId);
+        usedCodes.add(registrationCode);
 
         // X.509
         try {
