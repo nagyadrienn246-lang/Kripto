@@ -19,11 +19,13 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '25'
-
       - name: Gradle beállítása
         uses: gradle/actions/setup-gradle@v4
+        with:
+          build-root-directory: lab4
 
       - name: Build és unit tesztek futtatása
+        working-directory: lab4
         run: |
           chmod +x gradlew
           ./gradlew build --no-daemon
