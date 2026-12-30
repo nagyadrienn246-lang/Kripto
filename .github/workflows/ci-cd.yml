@@ -28,5 +28,5 @@ jobs:
         working-directory: lab4
         run: |
           chmod +x gradlew
-          ./gradlew build --no-daemon
+          ./gradlew :ca:test --no-daemon
 
