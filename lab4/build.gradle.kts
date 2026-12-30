@@ -27,6 +27,8 @@ dependencies {
     testImplementation( "com.fasterxml.jackson.core:jackson-databind")
 }
 
-tasks.test {
-    useJUnitPlatform()
+tasks.register<Test>("integrationTest") {
+    useJUnitPlatform {
+        includeTags("integration")
+    }
 }
