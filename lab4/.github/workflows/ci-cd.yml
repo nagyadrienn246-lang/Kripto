@@ -1,0 +1,60 @@
+name: Build, Test & Deploy to Render
+
+on:
+  push:
+    branches: [ main, master, lab4 ]
+  pull_request:
+    branches: [ main, master, lab4 ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Kód letöltése
+        uses: actions/checkout@v4
+
+      - name: Java 25 beállítása
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '25'
+
+      - name: Gradle beállítása
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build és unit tesztek futtatása
+        run: |
+          chmod +x gradlew
+          ./gradlew build --no-daemon
+
+  deploy-to-render:
+    needs: build-and-test
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: CA deploy
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_CA }}
+        run: if [ -n "$HOOK" ]; then curl -fsSL -X POST "$HOOK"; fi
+
+      - name: KeyServer deploy
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_KEYSERVER }}
+        run: if [ -n "$HOOK" ]; then curl -fsSL -X POST "$HOOK"; fi
+
+      - name: Client 1 deploy
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_CLIENT1 }}
+        run: if [ -n "$HOOK" ]; then curl -fsSL -X POST "$HOOK"; fi
+
+      - name: Client 2 deploy
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_CLIENT2 }}
+        run: if [ -n "$HOOK" ]; then curl -fsSL -X POST "$HOOK"; fi
+
+      - name: Proxy deploy
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_PROXY }}
+        run: if [ -n "$HOOK" ]; then curl -fsSL -X POST "$HOOK"; fi
